@@ -37,7 +37,10 @@ class EraseMethodsView(tk.Frame):
                 PrimaryButton(card, "Continue", command=lambda m=method: self._continue(m), danger=True).pack(anchor="w", padx=16, pady=12)
             else:
                 tk.Label(card, text=method.missing_message(), bg=Theme.SURFACE, fg=Theme.MUTED, wraplength=800, justify="left").pack(anchor="w", padx=16, pady=12)
-        GhostButton(self, "Choose a different drive", command=self.app.show_erasure).pack(anchor="w", pady=12)
+        buttons = tk.Frame(self, bg=Theme.BG)
+        buttons.pack(anchor="w", pady=12)
+        GhostButton(buttons, "Choose a different drive", command=self.app.show_erasure).pack(side="left")
+        GhostButton(buttons, "Back to Home", command=self.app.show_dashboard).pack(side="left", padx=10)
 
     def _continue(self, method: EraseMethod):
         for child in self.winfo_children():

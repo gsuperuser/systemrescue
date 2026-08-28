@@ -7,7 +7,7 @@ from modules.recovery.recovery_tools import RecoveryToolsView
 from ui.dialogs import show_error
 from ui.notifications import Banner
 from ui.theme import Theme
-from ui.widgets import DriveCard, PrimaryButton, ScrollBody, TechnicalDetails
+from ui.widgets import DriveCard, GhostButton, PrimaryButton, ScrollBody, TechnicalDetails
 
 
 class RecoveryView(tk.Frame):
@@ -23,6 +23,7 @@ class RecoveryView(tk.Frame):
             wraplength=900,
             justify="left",
         ).pack(anchor="w", pady=(4, 12))
+        GhostButton(self, "Back to Home", command=self.app.show_dashboard).pack(anchor="w", pady=(0, 12))
         self.banner = Banner(self)
         self.body = ScrollBody(self)
         self.body.pack(fill="both", expand=True)

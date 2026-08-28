@@ -24,4 +24,7 @@ class PartitionDetailsView(tk.Frame):
             row.pack(fill="x", pady=4)
             tk.Label(row, text=label, bg=Theme.SURFACE, fg=Theme.MUTED).pack(anchor="w", padx=14, pady=(8, 0))
             tk.Label(row, text=value, bg=Theme.SURFACE, fg=Theme.TEXT, font=(Theme.FONT, 14, "bold"), wraplength=800, justify="left").pack(anchor="w", padx=14, pady=(0, 8))
-        GhostButton(self, "Back to drive list", command=self.app.show_inspection).pack(anchor="w", pady=16)
+        buttons = tk.Frame(self, bg=Theme.BG)
+        buttons.pack(anchor="w", pady=16)
+        GhostButton(buttons, "Back to drive list", command=self.app.show_inspection).pack(side="left")
+        GhostButton(buttons, "Back to Home", command=self.app.show_dashboard).pack(side="left", padx=10)

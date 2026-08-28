@@ -7,12 +7,12 @@ from ui.theme import Theme
 
 
 class IntroView(tk.Frame):
-    """Show the supplied UI image for roughly five seconds before the dashboard."""
+    """Show the supplied UI image before the dashboard."""
 
     IMAGE_EXTENSIONS = {".png", ".gif", ".ppm", ".pgm"}
-    # A five-second, one-way reveal avoids a dark frame before launch.
-    FADE_IN_MS = 900
-    HOLD_MS = 4100
+    # A one-way reveal avoids the old end-of-fade flash.
+    FADE_IN_MS = 3000
+    HOLD_MS = 15000
 
     def __init__(self, master, on_done):
         super().__init__(master, bg=Theme.BG)
@@ -24,7 +24,7 @@ class IntroView(tk.Frame):
         self._cover = None
         self._finished = False
         self.canvas.bind("<Configure>", self._layout)
-        self.after(80, lambda: self._fade(0, 5, self._start_hold))
+        self.after(80, lambda: self._fade(0, 8, self._start_hold))
 
     def _load_image(self):
         ui_dir = Path(__file__).resolve().parent

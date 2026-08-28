@@ -34,7 +34,10 @@ class RecoveryToolsView(tk.Frame):
             ).pack(anchor="w")
         for method in methods:
             self._method_card(body.inner, method)
-        GhostButton(self, "Choose a different drive", command=self.app.show_recovery).pack(anchor="w", pady=12)
+        buttons = tk.Frame(self, bg=Theme.BG)
+        buttons.pack(anchor="w", pady=12)
+        GhostButton(buttons, "Choose a different drive", command=self.app.show_recovery).pack(side="left")
+        GhostButton(buttons, "Back to Home", command=self.app.show_dashboard).pack(side="left", padx=10)
 
     def _method_card(self, parent, method: RecoveryMethod):
         card = tk.Frame(parent, bg=Theme.SURFACE)

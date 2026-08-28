@@ -26,6 +26,7 @@ class InspectionView(tk.Frame):
         toolbar = tk.Frame(self, bg=Theme.BG)
         toolbar.pack(fill="x", pady=(0, 8))
         GhostButton(toolbar, "Look again", command=self.refresh).pack(side="left")
+        GhostButton(toolbar, "Back to Home", command=self.app.show_dashboard).pack(side="left", padx=10)
         self.body = ScrollBody(self)
         self.body.pack(fill="both", expand=True)
         self.refresh()
